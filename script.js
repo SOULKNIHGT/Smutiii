@@ -6,7 +6,7 @@ const profiles = {
   github:    { url: "", label: "Not added" },
   youtube:   { url: "https://www.youtube.com/@Smoothieishere-y2y", label: "@Smoothieishere-y2y" },
   steam:     { url: "", label: "Not added" },
-  minecraft: { url: "https://namemc.com/minecraft-names/", label: "2mpm — search NameMC" },
+  minecraft: { url: "https://namemc.com/profile/2mpm.1", label: "2mpm" },
   website:   { url: "", label: "Not added" }
 };
 
