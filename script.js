@@ -1,13 +1,13 @@
-// Add your real public profile URLs here. Keep accounts you want to show.
+// Public profile links for SMUTIII.
 const profiles = {
-  discord:   { url: "", label: "@yourusername" },
-  instagram: { url: "", label: "@yourusername" },
-  tiktok:    { url: "", label: "@yourusername" },
-  github:    { url: "", label: "github.com/yourusername" },
-  youtube:   { url: "", label: "Your channel" },
-  steam:     { url: "", label: "Your gaming profile" },
-  minecraft: { url: "", label: "Your player profile" },
-  website:   { url: "", label: "Your personal website" }
+  discord:   { url: "", label: "2mpm_ — username only" },
+  instagram: { url: "", label: "Not added" },
+  tiktok:    { url: "https://www.tiktok.com/@2mpm__", label: "@2mpm__" },
+  github:    { url: "", label: "Not added" },
+  youtube:   { url: "https://www.youtube.com/@Smoothieishere-y2y", label: "@Smoothieishere-y2y" },
+  steam:     { url: "", label: "Not added" },
+  minecraft: { url: "https://namemc.com/minecraft-names/", label: "2mpm — search NameMC" },
+  website:   { url: "", label: "Not added" }
 };
 
 document.querySelectorAll("[data-link]").forEach(card => {
@@ -16,14 +16,14 @@ document.querySelectorAll("[data-link]").forEach(card => {
   if (!profile) return;
   const small = card.querySelector("small");
   if (small) small.textContent = profile.label;
-  if (profile.url && /^https:\\/\\//i.test(profile.url)) {
+  if (profile.url) {
     card.href = profile.url;
     card.target = "_blank";
     card.rel = "noopener noreferrer";
   } else {
-    card.addEventListener("click", event => {
-      event.preventDefault();
-      alert("This link hasn't been added yet. Edit script.js and add your public profile URL.");
-    });
+    card.removeAttribute("href");
+    card.setAttribute("aria-disabled", "true");
+    card.style.cursor = "default";
+    card.addEventListener("click", event => event.preventDefault());
   }
 });
